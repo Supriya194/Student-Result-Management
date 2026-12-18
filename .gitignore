@@ -1,0 +1,21 @@
+﻿# Dependencies & Environments
+node_modules/
+venv/
+.venv/
+__pycache__/
+vendor/
+
+# Secrets & Local Config
+.env
+*.local
+
+# Build & Logs
+dist/
+build/
+*.log
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
