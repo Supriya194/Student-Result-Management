@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="welcome-container">
+
+    <h1>SATAVAHANA UNIVERSITY</h1>
+
+    <h3>P.G. COLLEGE, GODAVARIKHANI (UPGC)</h3>
+
+    <h2>Student Result Management System</h2>
+
+    <p>Manage Student Details, Subjects, Marks and Results Easily.</p>
+
+    <div class="login-options">
+
+        <a href="{{ url_for('login') }}" class="btn">
+            Admin Login
+        </a>
+
+        <a href="{{ url_for('student_login') }}" class="btn">
+            Student Login
+        </a>
+
+        <a href="{{ url_for('faculty_login') }}" class="btn">
+            Faculty Login
+        </a>
+
+    </div>
+
+    <p class="footer-text">
+        Smart • Simple • Secure
+    </p>
+
+</div>
+
+</body>
+</html>

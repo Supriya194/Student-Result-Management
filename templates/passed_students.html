@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Passed Students</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="passed-page">
+
+<div class="passed-container">
+
+   <header class="passed-header">
+    <h2>Satavahana University</h2>
+    <h3>P.G. College, Godavarikhani (UPGC)</h3>
+    <h1>Passed Students</h1>
+    <p>Student Result Management System</p>
+</header>
+    <div class="passed-count-card">
+        <h2>{{ students|length }}</h2>
+        <p>Total Passed Students</p>
+    </div>
+
+    <div class="passed-table-card">
+
+        <h2> Passed Students List</h2>
+
+        {% if students %}
+
+        <div class="passed-table-wrapper">
+        <table class="passed-table">
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Semester</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student['roll_no'] }}</td>
+                    <td>{{ student['name'] }}</td>
+                    <td>{{ student['course'] }}</td>
+                    <td>{{ student['semester'] }}</td>
+                    <td>
+                        <a class="passed-view-btn"
+                           href="{{ url_for('student_result', student_id=student['id']) }}">
+                           View Result →
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+        </div>
+
+        {% else %}
+            <h3 class="passed-empty">No passed students found.</h3>
+        {% endif %}
+
+    </div>
+
+    <a class="passed-back-btn"
+       href="{{ url_for('dashboard') }}">
+       ← Back to Dashboard
+    </a>
+
+    <footer class="passed-footer">
+        Student Result Management System | Admin Panel
+    </footer>
+
+</div>
+
+</body>
+</html>

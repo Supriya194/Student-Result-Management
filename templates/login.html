@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-icon"></div>
+
+    <h1>Welcome Back!</h1>
+
+    <p class="login-subtitle">
+        Student Result Management System
+    </p>
+
+    <h2>Admin Login</h2>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Username</label>
+
+        <input type="text"
+               name="username"
+               placeholder="Enter your username"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">
+            LOGIN →
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <p class="login-footer">
+        Secure Admin Access
+    </p>
+
+</div>
+
+</body>
+</html>

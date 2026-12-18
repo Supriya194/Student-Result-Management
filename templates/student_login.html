@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 45px 40px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(30,41,59,0.15);
+        }
+
+        h1 {
+            color: #312e81;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(120deg, #4338ca, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #4338ca;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 500px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>Student Login</h1>
+
+    <p class="subtitle">
+        Satavahana University P.G. College
+    </p>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Hall Ticket Number</label>
+
+        <input type="text"
+               name="roll_no"
+               placeholder="Enter Hall Ticket Number"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Marks</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="panel">
+
+        <h1>Edit Student Marks</h1>
+
+        <h2>Student: {{ mark['student_name'] }}</h2>
+
+        <p>Subject: {{ mark['subject_name'] }}</p>
+
+        <p>Maximum Marks: {{ mark['max_marks'] }}</p>
+
+        <form method="POST">
+
+            <label>Enter Obtained Marks</label>
+
+            <input type="number"
+                   name="marks_obtained"
+                   value="{{ mark['marks_obtained'] }}"
+                   min="0"
+                   max="{{ mark['max_marks'] }}"
+                   step="any"
+                   required>
+
+            <button type="submit">Update Marks</button>
+
+        </form>
+
+        <br>
+
+        <a class="button back"
+           href="{{ url_for('view_marks') }}">
+           Back to Marks
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

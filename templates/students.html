@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="student-page">
+
+<div class="student-wrapper">
+
+    <div class="student-header">
+        <h1>Student Management</h1>
+        <p>Manage and organize all student details</p>
+    </div>
+
+    <!-- Add Student -->
+    <div class="student-box">
+        <h2>Add New Student</h2>
+
+        <form action="{{ url_for('add_student') }}" method="POST">
+
+            <input type="text" name="roll_no"
+                   placeholder="Roll Number" required>
+
+            <input type="text" name="name"
+                   placeholder="Student Name" required>
+                   <input type="text" name="father_name"
+       placeholder="Father Name" required>
+
+            <input type="text" name="course"
+                   placeholder="Course" required>
+
+            <input type="text" name="semester"
+                   placeholder="Semester" required>
+
+            <button type="submit">Add Student</button>
+        </form>
+    </div>
+
+    <!-- Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Search -->
+    <div class="student-box">
+        <h2>Search Students</h2>
+
+        <form method="GET" action="{{ url_for('view_students') }}">
+            <input type="text"
+                   name="search"
+                   placeholder="Search by roll number or name"
+                   value="{{ search }}">
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('view_students') }}">Clear</a>
+        </form>
+    </div>
+
+    <!-- Student List -->
+    <div class="student-box">
+        <h2>Student List</h2>
+
+        <div class="student-table-container">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Father Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['id'] }}</td>
+                        <td>{{ student['roll_no'] }}</td>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['father_name'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>{{ student['semester'] }}</td>
+
+                        <td>
+                            <a href="{{ url_for('edit_student', id=student['id']) }}">
+                                Edit
+                            </a>
+
+                            <a href="{{ url_for('delete_student', id=student['id']) }}"
+                               onclick="return confirm('Are you sure you want to delete this student?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No students available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="student-back">
+        <a href="{{ url_for('dashboard') }}">
+          Back to Dashboard</a>
+    </div>
+
+    <footer>
+        Student Result Management System | Student Module
+    </footer>
+
+</div>
+</body>
+</html>

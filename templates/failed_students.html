@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Failed Students</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="failed-page">
+
+<div class="failed-container">
+
+    <header class="failed-header">
+        <h1>Failed Students List</h1>
+        <p>Student Result Management System</p>
+    </header>
+
+    <div class="failed-count-card">
+        <h2>{{ students|length }}</h2>
+        <p>Total Failed Students</p>
+    </div>
+
+    <div class="failed-table-card">
+        <h2> Failed Students Details</h2>
+
+        {% if students %}
+        <div class="failed-table-wrapper">
+            <table class="failed-table">
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['roll_no'] }}</td>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>{{ student['semester'] }}</td>
+                        <td>
+                            <a class="failed-view-btn"
+                               href="{{ url_for('student_result', student_id=student['id']) }}">
+                               View Result →
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <h3 class="failed-empty">No failed students found.</h3>
+        {% endif %}
+    </div>
+
+    <a class="failed-back-btn"
+       href="{{ url_for('dashboard') }}">
+       ← Back to Dashboard
+    </a>
+
+    <footer class="failed-footer">
+        Student Result Management System | Admin Panel
+    </footer>
+
+</div>
+</body>
+</html>

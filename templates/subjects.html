@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subject Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="subject-page">
+
+<div class="subject-wrapper">
+
+    <div class="subject-header">
+        <h1>Subject Management</h1>
+        <p>Manage and organize all academic subjects</p>
+    </div>
+
+    <!-- Workflow Diagram -->
+    <div class="subject-flow">
+        <div class="subject-flow-item">
+            <span></span>
+            <p>Add Subject</p>
+        </div>
+
+        <div class="subject-arrow">➜</div>
+
+        <div class="subject-flow-item">
+            <span></span>
+            <p>Save Details</p>
+        </div>
+
+        <div class="subject-arrow">➜</div>
+
+        <div class="subject-flow-item">
+            <span></span>
+            <p>View Subjects</p>
+        </div>
+    </div>
+
+    <!-- Add Subject -->
+    <div class="subject-box">
+        <h2> Add New Subject</h2>
+
+        <form action="{{ url_for('add_subject') }}" method="POST">
+
+            <input type="text" name="subject_code"
+                   placeholder="Subject Code" required>
+
+            <input type="text" name="subject_name"
+                   placeholder="Subject Name" required>
+
+            <input type="number" name="max_marks"
+                   placeholder="Maximum Marks"
+                   value="100" min="1" required>
+
+            <button type="submit" class="subject-add-btn">
+                Add Subject
+            </button>
+        </form>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="subject-message"> {{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Search Subjects -->
+    <div class="subject-box">
+        <h2> Search Subjects</h2>
+
+        <form method="GET"
+              action="{{ url_for('view_subjects') }}">
+
+            <input type="text" name="search"
+                   placeholder="Search subject name or code"
+                   value="{{ search }}">
+
+            <button type="submit" class="subject-search-btn">
+                Search
+            </button>
+
+            <a class="subject-clear-btn"
+               href="{{ url_for('view_subjects') }}">
+                Clear
+            </a>
+        </form>
+    </div>
+
+    <!-- Subject List -->
+    <div class="subject-box">
+        <h2> Subject List</h2>
+
+        <div class="subject-table-container">
+            <table class="subject-table">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Maximum Marks</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for subject in subjects %}
+                <tr>
+                    <td>{{ subject['id'] }}</td>
+                    <td>{{ subject['subject_code'] }}</td>
+                    <td>{{ subject['subject_name'] }}</td>
+                    <td>{{ subject['max_marks'] }}</td>
+
+                    <td>
+                        <a class="subject-edit-btn"
+                           href="{{ url_for('edit_subject', id=subject['id']) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+      action="{{ url_for('delete_subject', id=subject['id']) }}"
+      onsubmit="return confirm('Delete this subject?')"
+      style="display:inline;">
+
+    <button type="submit" class="subject-delete-btn">
+        Delete
+    </button>
+
+</form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5">No subjects available.</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+    </div>
+
+    <div class="subject-back">
+        <a href="{{ url_for('dashboard') }}">
+            ⬅ Back to Dashboard
+        </a>
+    </div>
+
+    <p class="subject-footer">
+        Student Result Management System | Subject Module
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>STUDENT RESULT MANAGEMENT SYSTEM</h1>
+        <p>ADMIN DASHBOARD</p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 class="section-title">Dashboard Overview</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>{{ student_count }}</h2>
+            <p>Total Students</p>
+            <a href="{{ url_for('view_students') }}">Manage Students →</a>
+        </div>
+
+        <div class="card">
+            <h2>{{ subject_count }}</h2>
+            <p>Total Subjects</p>
+            <a href="{{ url_for('view_subjects') }}">Manage Subjects →</a>
+        </div>
+
+        <div class="card">
+            <h2>{{ marks_count }}</h2>
+            <p>Total Marks Entries</p>
+            <a href="{{ url_for('view_marks') }}">Manage Marks →</a>
+        </div>
+
+        <div class="card">
+            <h2>{{ pass_count }}</h2>
+            <p>Passed Students</p>
+            <a href="{{ url_for('passed_students') }}">View Results →</a>
+        </div>
+
+        <div class="card">
+            <h2>{{ fail_count }}</h2>
+            <p>Failed Students</p>
+            <a href="{{ url_for('failed_students') }}">View Results →</a>
+        </div>
+
+    </div>
+
+    <div class="menu-panel">
+
+        <h2>PROJECT MENU</h2>
+
+        <a href="{{ url_for('view_students') }}">Student Management</a>
+
+        <a href="{{ url_for('view_subjects') }}">Subject Management</a>
+
+        <a href="{{ url_for('view_marks') }}">Marks Management</a>
+
+        <a href="{{ url_for('view_results') }}">Student Results</a>
+
+        <a href="{{ url_for('add_faculty') }}">Add Faculty</a>
+        <a href="{{ url_for('assign_subjects') }}">Assign Subjects</a>
+
+        <a href="{{ url_for('view_faculty') }}">Faculty Management</a>
+        
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">LOGOUT</a>
+
+    </div>
+
+    <footer>
+        <p>Student Result Management System | Admin Panel</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

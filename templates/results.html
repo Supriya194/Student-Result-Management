@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="results-page">
+
+<div class="results-wrapper">
+
+    <!-- Header -->
+    <div class="results-header">
+        <h1>Student Result Management</h1>
+        <p>STUDENT RESULTS</p>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-panel">
+
+        <h2>Student Results</h2>
+        <p class="results-subtitle">
+            View and manage student academic results
+        </p>
+
+        <div class="results-table-container">
+
+            <table class="results-table">
+
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student['roll_no'] }}</td>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>{{ student['semester'] }}</td>
+
+                        <td>
+                            <a class="results-view-btn"
+                               href="{{ url_for('student_result', student_id=student['id']) }}">
+                                View Result
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="results-empty">
+                            No students available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="results-back">
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <footer class="results-footer">
+        Student Result Management System | Results Module
+    </footer>
+
+</div>
+
+</body>
+</html>

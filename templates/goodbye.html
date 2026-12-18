@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="welcome-container">
+    <h1>Thank You!</h1>
+    <h2>Student Result Management System</h2>
+
+    <p>You have successfully logged out.</p>
+    <p>Thank you for using our application.</p>
+
+    <a href="{{ url_for('login') }}" class="btn">
+        Login Again
+    </a>
+</div>
+
+</body>
+</html>

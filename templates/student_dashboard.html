@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e9d5ff, #fce7f3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        #student-dashboard {
+            width: 100%;
+            max-width: 950px;
+        }
+
+        #student-dashboard header {
+            text-align: center;
+            background: linear-gradient(120deg, #5b21b6, #9333ea, #c084fc);
+            padding: 35px 20px;
+            border-radius: 22px 22px 0 0;
+            color: white;
+            box-shadow: 0 8px 20px rgba(80, 40, 130, 0.2);
+        }
+
+        #student-dashboard header h1 {
+            font-size: 32px;
+            margin: 0 0 12px;
+            letter-spacing: 1px;
+        }
+
+        #student-dashboard header h3 {
+            font-size: 17px;
+            margin: 10px 0 20px;
+        }
+
+        #student-dashboard header h2 {
+            display: inline-block;
+            background: white;
+            color: #7134a5;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 20px;
+            margin: 5px 0 0;
+        }
+
+        #student-dashboard .student-card {
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 22px 22px;
+            box-shadow: 0 12px 30px rgba(80, 40, 130, 0.15);
+        }
+
+        #student-dashboard .student-card h2 {
+            color: #6b21a8;
+            font-size: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #student-dashboard .student-card p {
+            background: #f5f0ff;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+            color: #3b2760;
+            font-size: 16px;
+            border-left: 5px solid #9333ea;
+        }
+
+        #student-dashboard .student-card a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        #student-dashboard .marksheet-btn {
+            background: linear-gradient(120deg, #7c3aed, #a855f7);
+            color: white;
+        }
+
+        #student-dashboard .logout-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        #student-dashboard .student-card a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(80, 40, 130, 0.2);
+        }
+
+        @media(max-width: 600px) {
+
+            #student-dashboard header h1 {
+                font-size: 23px;
+            }
+
+            #student-dashboard .student-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div id="student-dashboard">
+
+    <header>
+        <h1>SATAVAHANA UNIVERSITY</h1>
+
+        <h3>P.G. COLLEGE, GODAVARIKHANI (UPGC)</h3>
+
+        <h2>STUDENT DASHBOARD</h2>
+    </header>
+
+    <div class="student-card">
+
+        <h2>Welcome, {{ student['name'] }}</h2>
+
+        <p>
+            <strong>Hall Ticket Number:</strong>
+            {{ student['roll_no'] }}
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            {{ student['course'] }}
+        </p>
+
+        <p>
+            <strong>Semester:</strong>
+            {{ student['semester'] }}
+        </p>
+
+        <center>
+
+            <a class="marksheet-btn"
+               href="{{ url_for('student_result', student_id=student['id']) }}">
+                View My Marksheet
+            </a>
+
+            <br>
+
+            <a class="logout-btn"
+               href="{{ url_for('student_logout') }}">
+                Logout
+            </a>
+
+        </center>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="marks-page">
+
+<div class="marks-wrapper">
+
+    <!-- Header -->
+    <div class="marks-header">
+        <h1> Marks Management</h1>
+        <p>Enter, manage and update student marks</p>
+    </div>
+
+    <!-- Workflow Diagram -->
+    <div class="marks-flow">
+
+        <div class="marks-flow-item">
+            <span></span>
+            <p>Select Student</p>
+        </div>
+
+        <div class="marks-arrow">➜</div>
+
+        <div class="marks-flow-item">
+            <span></span>
+            <p>Select Subject</p>
+        </div>
+
+        <div class="marks-arrow">➜</div>
+
+        <div class="marks-flow-item">
+            <span></span>
+            <p>Enter Marks</p>
+        </div>
+
+        <div class="marks-arrow">➜</div>
+
+        <div class="marks-flow-item">
+            <span></span>
+            <p>Save Marks</p>
+        </div>
+
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="marks-message"> {{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Add Marks -->
+    <div class="marks-box">
+
+        <h2> Enter Student Marks</h2>
+
+        <form action="{{ url_for('add_marks') }}" method="POST">
+
+            <label>Select Student:</label>
+
+            <select name="student_id" required>
+                <option value="">Select Student</option>
+
+                {% for student in students %}
+                <option value="{{ student['id'] }}">
+                    {{ student['roll_no'] }} - {{ student['name'] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Select Subject:</label>
+
+            <select name="subject_id" required>
+                <option value="">Select Subject</option>
+
+                {% for subject in subjects %}
+                <option value="{{ subject['id'] }}">
+                    {{ subject['subject_code'] }} -
+                    {{ subject['subject_name'] }}
+                    (Max: {{ subject['max_marks'] }})
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Enter Marks:</label>
+
+            <input type="number"
+                   name="marks_obtained"
+                   placeholder="Enter Marks"
+                   min="0"
+                   step="0.01"
+                   required>
+
+            <button type="submit" class="marks-save-btn">
+                Save Marks
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Search Marks -->
+    <div class="marks-box">
+
+        <h2> Search Marks</h2>
+
+        <form method="GET"
+              action="{{ url_for('view_marks') }}">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search student, roll number or subject"
+                   value="{{ search }}">
+
+            <button type="submit" class="marks-search-btn">
+                Search
+            </button>
+
+            <a class="marks-clear-btn"
+               href="{{ url_for('view_marks') }}">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+    <!-- Marks List -->
+    <div class="marks-box">
+
+        <h2> Student Marks List</h2>
+
+        <div class="marks-table-container">
+
+            <table class="marks-table">
+
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Maximum Marks</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for mark in marks %}
+
+                <tr>
+
+                    <td>
+                        {{ mark['roll_no'] }} -
+                        {{ mark['student_name'] }}
+                    </td>
+
+                    <td>{{ mark['subject_name'] }}</td>
+
+                    <td>{{ mark['marks_obtained'] }}</td>
+
+                    <td>{{ mark['max_marks'] }}</td>
+
+                    <td>
+
+                        <a class="marks-edit-btn"
+                           href="{{ url_for('edit_marks', id=mark['id']) }}">
+                            Edit
+                        </a>
+
+                        <a class="marks-delete-btn"
+                           href="{{ url_for('delete_marks', id=mark['id']) }}"
+                           onclick="return confirm('Are you sure you want to delete these marks?')">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No marks entered yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="marks-back">
+        <a href="{{ url_for('dashboard') }}">
+            ⬅ Back to Dashboard
+        </a>
+    </div>
+
+    <p class="marks-footer">
+        Student Result Management System | Marks Module
+    </p>
+
+</div>
+
+</body>
+</html>

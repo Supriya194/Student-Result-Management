@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marksheet</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .marksheet-title {
+            text-align: center;
+            color: #087a36;
+        }
+
+        .date-time-card {
+            background: linear-gradient(135deg, #e1f5fe, #e8eaf6, #fce4ec);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid #d5c8ef;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+        }
+
+        .date-time-card h3 {
+            color: #593b91;
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .date-display {
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 12px;
+        }
+
+        .time-display {
+            color: #087a36;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 12px;
+        }
+
+        .student-info {
+            background: #e9f7ed;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .student-photo {
+            width: 130px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #159447;
+            border-radius: 10px;
+        }
+
+        .student-details {
+            flex: 1;
+        }
+
+        .result-summary {
+            background: #e9f7ed;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .result-table th {
+            background: #159447;
+            color: white;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="college-header">
+    <h1>SATAVAHANA UNIVERSITY</h1>
+    <h2>UNIVERSITY POST GRADUATE COLLEGE (UPGC)</h2>
+    <h3>GODAVARIKHANI (GDK)</h3>
+    <hr>
+</div>
+    <div class="panel">
+
+        <h2 class="marksheet-title">STUDENT MARKSHEET</h2>
+
+        <!-- DATE AND TIME CALENDAR -->
+
+        <div class="date-time-card">
+            <h3>Result Date & Time</h3>
+
+            <p class="date-display" id="current-day"></p>
+
+            <p class="date-display" id="current-date"></p>
+
+            <p class="time-display" id="current-time"></p>
+        </div>
+
+        <div class="student-info">
+
+            <img
+                src="{{ url_for('static', filename='student_photos/' ~ student['roll_no'] ~ '.jpg') }}"
+                alt="Student Photo"
+                class="student-photo"
+                onerror="this.style.display='none'">
+
+            <div class="student-details">
+                <p><b>Roll Number:</b> {{ student['roll_no'] }}</p>
+                <p><b>Student Name:</b> {{ student['name'] }}</p>
+                <p><b>Father Name:</b> {{ student['father_name'] or '-' }}</p>
+                <p><b>Course:</b> {{ student['course'] }}</p>
+                <p><b>Semester:</b> {{ student['semester'] }}</p>
+            </div>
+
+        </div>
+
+        <h2>Subject-wise Marks</h2>
+
+        <table class="result-table">
+            <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Maximum Marks</th>
+                <th>Marks Obtained</th>
+                <th>Result</th>
+            </tr>
+
+            {% for mark in marks %}
+            <tr>
+                <td>{{ mark['subject_code'] }}</td>
+                <td>{{ mark['subject_name'] }}</td>
+                <td>{{ mark['max_marks'] }}</td>
+                <td>{{ mark['marks_obtained'] }}</td>
+                <td>
+                    {% if mark['marks_obtained']|float >= mark['max_marks']|float * 0.40 %}
+                        <span class="pass">Pass</span>
+                    {% else %}
+                        <span class="fail">Fail</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No marks entered for this student.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="result-summary">
+            <h2>Result Summary</h2>
+
+            <p><b>Total Marks:</b> {{ total }} / {{ maximum }}</p>
+            <p><b>Percentage:</b> {{ percentage }}%</p>
+            <p><b>Grade:</b> {{ grade }}</p>
+            <p><b>Final Result:</b> {{ status }}</p>
+        </div>
+
+        <div class="no-print">
+            <button onclick="window.print()">Print Marksheet</button>
+
+            <a class="button back"
+               href="{{ back_url }}">
+                Back to Results
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function updateDateTime() {
+
+        const now = new Date();
+
+        document.getElementById("current-day").textContent =
+            now.toLocaleDateString("en-IN", {
+                weekday: "long"
+            });
+
+        document.getElementById("current-date").textContent =
+            now.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+        document.getElementById("current-time").textContent =
+            now.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+</script>
+
+</body>
+</html>

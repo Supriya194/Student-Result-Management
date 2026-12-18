@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Subject</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="panel">
+        <h1>Update Subject Details</h1>
+
+        <form method="POST">
+
+            <label>Subject Code</label>
+            <input type="text" name="subject_code"
+                   value="{{ subject['subject_code'] }}" required>
+
+            <label>Subject Name</label>
+            <input type="text" name="subject_name"
+                   value="{{ subject['subject_name'] }}" required>
+
+            <label>Maximum Marks</label>
+            <input type="number" name="max_marks"
+                   value="{{ subject['max_marks'] }}" min="1" required>
+
+            <button type="submit">Update Subject</button>
+
+        </form>
+
+        <br>
+
+        <a class="button back"
+           href="{{ url_for('view_subjects') }}">Back to Subjects</a>
+    </div>
+
+</div>
+
+</body>
+</html>

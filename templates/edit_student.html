@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="edit-student-page"></body>
+
+   
+<div class="update-container">
+
+```
+<div class="update-card">
+
+    <h1> Update Student Details </h1>
+
+    <p class="subtitle">Make changes to student information</p>
+
+    <form method="POST">
+
+        <label> Roll Number</label>
+        <input type="text" name="roll_no"
+               value="{{ student['roll_no'] }}" required>
+<label>Father Name</label>
+<input type="text" name="father_name"
+       value="{{ student['father_name'] or '' }}" required>
+        <label> Student Name</label>
+        <input type="text" name="name"
+               value="{{ student['name'] }}" required>
+
+        <label> Course</label>
+        <input type="text" name="course"
+               value="{{ student['course'] or '' }}">
+
+        <label> Semester</label>
+        <input type="number" name="semester"
+               value="{{ student['semester'] or '' }}">
+
+        <button type="submit"> Update Student</button>
+
+    </form>
+
+    <a class="student-back"
+       href="{{ url_for('view_students') }}">
+       ⬅ Back to Students
+    </a>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

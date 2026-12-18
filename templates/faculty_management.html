@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4169a8;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #4169a8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #6495ed;
+            color: white;
+        }
+
+        .delete-btn, .remove-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #4169a8;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FACULTY MANAGEMENT</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+
+        <h2>Faculty Details</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Faculty Name</th>
+                <th>Username</th>
+                <th>Action</th>
+            </tr>
+
+            {% for faculty in faculty_list %}
+            <tr>
+                <td>{{ faculty['id'] }}</td>
+                <td>{{ faculty['name'] }}</td>
+                <td>{{ faculty['username'] }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('delete_faculty', id=faculty['id']) }}"
+                          onsubmit="return confirm('Delete this faculty account?');">
+
+                        <button type="submit" class="delete-btn">
+                            Delete Faculty
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No faculty available.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Allocated Subjects</h2>
+
+        <table>
+            <tr>
+                <th>Faculty Name</th>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in allocations %}
+            <tr>
+                <td>{{ item['faculty_name'] }}</td>
+                <td>{{ item['subject_code'] }}</td>
+                <td>{{ item['subject_name'] }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('remove_faculty_subject', id=item['id']) }}"
+                          onsubmit="return confirm('Remove this subject allocation?');">
+
+                        <button type="submit" class="remove-btn">
+                            Remove Subject
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No subjects allocated.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

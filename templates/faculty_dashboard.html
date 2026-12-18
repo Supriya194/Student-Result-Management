@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="faculty-dashboard-page">
+
+<div class="faculty-dashboard-container">
+
+    <header class="faculty-header">
+        <h1>SATAVAHANA UNIVERSITY</h1>
+        <h3>P.G. COLLEGE, GODAVARIKHANI (UPGC)</h3>
+        <h2>FACULTY DASHBOARD</h2>
+    </header>
+
+    <div class="faculty-welcome-card">
+
+        <h2>Welcome, {{ faculty['name'] }}</h2>
+        <p>Manage your assigned subjects and student marks.</p>
+
+    </div>
+
+    <div class="faculty-subject-section">
+
+        <h2>Assigned Subjects</h2>
+
+        {% if subjects %}
+
+            <div class="faculty-subject-grid">
+
+                {% for subject in subjects %}
+
+                    <div class="faculty-subject-card">
+
+                        <h3>{{ subject['subject_code'] }}</h3>
+
+                        <p>{{ subject['subject_name'] }}</p>
+
+                        <a class="faculty-marks-btn"
+                           href="{{ url_for('faculty_marks', subject_id=subject['id']) }}">
+                            Enter Marks
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="faculty-no-subjects">
+                No subjects assigned yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="faculty-logout-section">
+
+        <a href="{{ url_for('faculty_logout') }}"
+           class="faculty-logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
