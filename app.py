@@ -83,7 +83,39 @@ def student_login():
         "student_login.html",
         error=error
     )
+# PUBLIC RESULTS
 
+@app.route("/public_results", methods=["GET", "POST"])
+def public_results():
+
+    error = None
+
+    if request.method == "POST":
+
+        roll_no = request.form.get("roll_no", "").strip()
+
+        conn = get_connection()
+
+        student = conn.execute(
+            "SELECT * FROM students WHERE roll_no = ?",
+            (roll_no,)
+        ).fetchone()
+
+        conn.close()
+
+        if student:
+            session.clear()
+            session["student_id"] = student["id"]
+
+            return redirect(url_for("student_result", student_id=student["id"]))
+
+        else:
+            error = "Invalid Hall Ticket Number!" 
+
+    return render_template(
+        "student_login.html",
+        error=error
+    )
 
 # STUDENT DASHBOARD
 
