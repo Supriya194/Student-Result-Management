@@ -104,18 +104,25 @@
         <p style="color:red;">{{ error }}</p>
     {% endif %}
 
-    <form method="POST">
+   <form method="POST">
 
-        <label>Hall Ticket Number</label>
+    <label>Hall Ticket Number</label>
 
-        <input type="text"
-               name="roll_no"
-               placeholder="Enter Hall Ticket Number"
-               required>
+    <input type="text"
+           name="roll_no"
+           placeholder="Enter Hall Ticket Number"
+           required>
+<label>Date of Birth</label>
+<input type="date"
+       name="date_of_birth"
+       required>
 
-        <button type="submit">Login</button>
 
-    </form>
+    
+
+    <button type="submit">Login</button>
+
+</form>
 
     <a href="{{ url_for('home') }}">Back to Home</a>
 

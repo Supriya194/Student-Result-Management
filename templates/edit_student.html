@@ -4,50 +4,51 @@
     <title>Edit Student Details</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="edit-student-page"></body>
 
-   
+<body class="edit-student-page">
+
 <div class="update-container">
+    <div class="update-card">
 
-```
-<div class="update-card">
+        <h1>Update Student Details</h1>
+        <p class="subtitle">Make changes to student information</p>
 
-    <h1> Update Student Details </h1>
+        <form method="POST">
 
-    <p class="subtitle">Make changes to student information</p>
+            <label>Roll Number</label>
+            <input type="text" name="roll_no"
+                   value="{{ student['roll_no'] }}" required>
 
-    <form method="POST">
+            <label>Father Name</label>
+            <input type="text" name="father_name"
+                   value="{{ student['father_name'] or '' }}" required>
 
-        <label> Roll Number</label>
-        <input type="text" name="roll_no"
-               value="{{ student['roll_no'] }}" required>
-<label>Father Name</label>
-<input type="text" name="father_name"
-       value="{{ student['father_name'] or '' }}" required>
-        <label> Student Name</label>
-        <input type="text" name="name"
-               value="{{ student['name'] }}" required>
+            <label>Date of Birth</label>
+            <input type="date" name="date_of_birth"
+                   value="{{ student['date_of_birth'] or '' }}" required>
 
-        <label> Course</label>
-        <input type="text" name="course"
-               value="{{ student['course'] or '' }}">
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   value="{{ student['name'] }}" required>
 
-        <label> Semester</label>
-        <input type="number" name="semester"
-               value="{{ student['semester'] or '' }}">
+            <label>Course</label>
+            <input type="text" name="course"
+                   value="{{ student['course'] or '' }}">
 
-        <button type="submit"> Update Student</button>
+            <label>Semester</label>
+            <input type="number" name="semester"
+                   value="{{ student['semester'] or '' }}">
 
-    </form>
+            <button type="submit">Update Student</button>
 
-    <a class="student-back"
-       href="{{ url_for('view_students') }}">
-       ⬅ Back to Students
-    </a>
+        </form>
 
-</div>
+        <a class="student-back"
+           href="{{ url_for('view_students') }}">
+           Back to Students
+        </a>
 
-
+    </div>
 </div>
 
 </body>

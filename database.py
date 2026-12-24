@@ -23,12 +23,23 @@ def create_tables():
             semester INTEGER
         )
     """)
+
     # Add father_name column if it does not exist
     try:
-        cursor.execute("ALTER TABLE students ADD COLUMN father_name TEXT")
-    except:
+        cursor.execute(
+            "ALTER TABLE students ADD COLUMN father_name TEXT"
+        )
+    except sqlite3.OperationalError:
         pass
 
+    
+    # Add date_of_birth column if it does not exist
+    try:
+       cursor.execute(
+        "ALTER TABLE students ADD COLUMN date_of_birth TEXT"
+    )
+    except sqlite3.OperationalError:
+        pass
     # Subjects table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS subjects (

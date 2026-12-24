@@ -61,13 +61,14 @@ def student_login():
     if request.method == "POST":
 
         roll_no = request.form.get("roll_no", "").strip()
+        date_of_birth = request.form.get("date_of_birth", "").strip()
 
         conn = get_connection()
 
-        student = conn.execute(
-            "SELECT * FROM students WHERE roll_no = ?",
-            (roll_no,)
-        ).fetchone()
+        student = conn.execute("""
+            SELECT * FROM students
+            WHERE roll_no = ? AND date_of_birth = ?
+        """, (roll_no, date_of_birth)).fetchone()
 
         conn.close()
 
@@ -76,13 +77,9 @@ def student_login():
             session["student_id"] = student["id"]
             return redirect(url_for("student_dashboard"))
 
-        else:
-            error = "Invalid Hall Ticket Number!"
+        error = "Invalid Hall Ticket Number or Date of Birth!"
 
-    return render_template(
-        "student_login.html",
-        error=error
-    )
+    return render_template("student_login.html", error=error)
 # PUBLIC RESULTS
 
 @app.route("/public_results", methods=["GET", "POST"])
@@ -93,12 +90,16 @@ def public_results():
     if request.method == "POST":
 
         roll_no = request.form.get("roll_no", "").strip()
+        date_of_birth = request.form.get("date_of_birth", "").strip()
 
         conn = get_connection()
 
         student = conn.execute(
-            "SELECT * FROM students WHERE roll_no = ?",
-            (roll_no,)
+            """
+            SELECT * FROM students
+            WHERE roll_no = ? AND date_of_birth = ?
+            """,
+            (roll_no, date_of_birth)
         ).fetchone()
 
         conn.close()
@@ -107,13 +108,15 @@ def public_results():
             session.clear()
             session["student_id"] = student["id"]
 
-            return redirect(url_for("student_result", student_id=student["id"]))
+            return redirect(
+                url_for("student_result", student_id=student["id"])
+            )
 
         else:
-            error = "Invalid Hall Ticket Number!" 
+            error = "Invalid Hall Ticket Number or Date of Birth!"
 
     return render_template(
-        "student_login.html",
+        "public_results.html",
         error=error
     )
 
@@ -526,11 +529,12 @@ def add_student():
     roll_no = request.form["roll_no"].strip()
     name = request.form["name"].strip()
     father_name = request.form.get("father_name", "").strip()
+    date_of_birth = request.form.get("date_of_birth", "").strip()
     course = request.form.get("course", "").strip()
     semester = request.form.get("semester") or None
 
-    if not roll_no or not name:
-        flash("Roll number and name are required.")
+    if not roll_no or not name or not date_of_birth:
+        flash("Roll number, name and Date of Birth are required.")
         return redirect(url_for("view_students"))
 
     conn = get_connection()
@@ -538,21 +542,23 @@ def add_student():
     try:
         conn.execute("""
             INSERT INTO students
-            (roll_no, name, father_name, course, semester)
-            VALUES (?, ?, ?, ?, ?)
-        """, (roll_no, name, father_name, course, semester))
+            (roll_no, name, father_name, date_of_birth, course, semester)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            roll_no, name, father_name,
+            date_of_birth, course, semester
+        ))
 
         conn.commit()
         flash("Student added successfully!")
 
-    except Exception:
-        flash("Error: Roll number may already exist.")
+    except Exception as e:
+        flash("Error: " + str(e))
 
     finally:
         conn.close()
 
     return redirect(url_for("view_students"))
-
 
 @app.route("/delete_student/<int:id>")
 @login_required
@@ -599,6 +605,7 @@ def edit_student(id):
         father_name = request.form.get("father_name", "").strip()
         course = request.form.get("course", "").strip()
         semester = request.form.get("semester") or None
+        date_of_birth = request.form.get("date_of_birth", "").strip()
 
         if not roll_no or not name:
             conn.close()
@@ -608,9 +615,14 @@ def edit_student(id):
         try:
             conn.execute("""
     UPDATE students
-    SET roll_no = ?, name = ?, father_name = ?, course = ?, semester = ?
-    WHERE id = ?
-""", (roll_no, name, father_name, course, semester, id))
+SET roll_no = ?,
+    name = ?,
+    father_name = ?,
+    date_of_birth = ?,
+    course = ?,
+    semester = ?
+WHERE id = ?
+""", (roll_no, name, father_name,date_of_birth, course, semester, id))
             conn.commit()
             flash("Student updated successfully!")
 
